@@ -1,0 +1,5 @@
+{
+  "_comment": "5-step pipeline check (same as baseline.py train --steps 5). Not a real experiment.",
+  "name": "smoke",
+  "steps": 5
+}

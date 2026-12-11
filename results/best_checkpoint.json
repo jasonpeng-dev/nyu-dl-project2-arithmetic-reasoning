@@ -1,0 +1,69 @@
+{
+  "selected": "grpo_step_50",
+  "source_adapter": "/kaggle/working/project2/experiments/final01/grpo/checkpoints/step_50/adapter",
+  "final_adapter": "/kaggle/working/project2/experiments/final01/final/adapter",
+  "validation_accuracy": {
+    "overall": 0.9933333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.98
+  },
+  "candidates": {
+    "sft_best": {
+      "overall": 0.99,
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 0.97
+    },
+    "grpo_step_50": {
+      "overall": 0.9933333333333333,
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 0.98
+    },
+    "grpo_step_100": {
+      "overall": 0.99,
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 0.97
+    },
+    "grpo_step_150": {
+      "overall": 0.99,
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 0.97
+    },
+    "grpo_step_200": {
+      "overall": 0.99,
+      "easy": 1.0,
+      "medium": 0.99,
+      "hard": 0.98
+    },
+    "grpo_step_300": {
+      "overall": 0.9866666666666667,
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 0.96
+    },
+    "grpo_step_400": {
+      "overall": 0.9833333333333333,
+      "easy": 1.0,
+      "medium": 0.99,
+      "hard": 0.96
+    },
+    "grpo_step_500": {
+      "overall": 0.9833333333333333,
+      "easy": 1.0,
+      "medium": 0.99,
+      "hard": 0.96
+    },
+    "grpo_step_600": {
+      "overall": 0.9833333333333333,
+      "easy": 1.0,
+      "medium": 0.99,
+      "hard": 0.96
+    }
+  },
+  "rule": "highest overall; ties -> hard, then medium, then the earlier candidate",
+  "single_adapter": true
+}

@@ -1,0 +1,237 @@
+{
+  "name": "final01",
+  "_title": "Final01: algorithmic-scratchpad SFT (2 LoRA architectures x 4 epochs) -> offline screening -> G=16 GRPO -> validation-only selection",
+  "_why": [
+    "Max01 answered with 'FINAL: <n>' only (~7 tokens): no computation tokens, so multi-step templates stayed at 6-42%.",
+    "Final01 teaches one place-value multiplication primitive 'X * m = tens part + ones part = result' shared by a*b, (a-b)*c and a*b-c; every partial product is a single-digit product followed by zeros.",
+    "The reward has no numeric closeness: only exact final (1.00), valid FINAL (0.02), scratchpad structure (0.03) and exact intermediate integers (0.35 x fraction).",
+    "GRPO only sees train questions that still carry a learning signal (screening), with G=16, beta=0, lr 5e-6, frequent checkpoints.",
+    "Validation/test decode with repetition_penalty=1.0 (plain greedy) = the distribution SFT and GRPO train; Qwen's generation_config default penalty is not applied.",
+    "GRPO sampling uses the KV cache (TRL 0.18.1 + gradient checkpointing would otherwise recompute every token)."
+  ],
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "seed": 42,
+  "prompt": "final01",
+  "lora_candidates": {
+    "qvo": {
+      "target_modules": [
+        "q_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "ranks": {
+        "q_proj": 9,
+        "v_proj": 9,
+        "o_proj": 9
+      },
+      "alphas": {
+        "q_proj": 18,
+        "v_proj": 18,
+        "o_proj": 18
+      },
+      "dropout": 0.0,
+      "expected_parameters": 995328
+    },
+    "all_linear": {
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "ranks": {
+        "q_proj": 5,
+        "v_proj": 5,
+        "o_proj": 5,
+        "k_proj": 1,
+        "gate_proj": 1,
+        "up_proj": 1,
+        "down_proj": 1
+      },
+      "alphas": {
+        "q_proj": 10,
+        "v_proj": 10,
+        "o_proj": 10,
+        "k_proj": 2,
+        "gate_proj": 2,
+        "up_proj": 2,
+        "down_proj": 2
+      },
+      "dropout": 0.0,
+      "expected_parameters": 992256
+    }
+  },
+  "sft": {
+    "target_format": "algorithmic_scratchpad",
+    "epochs": 4,
+    "examples_per_epoch": 1800,
+    "learning_rate": 0.0001,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "max_length": 256,
+    "per_device_batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "log_every": 25
+  },
+  "screening": {
+    "rollouts": 8,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_new_tokens": 128,
+    "prompts_per_batch": 16
+  },
+  "grpo": {
+    "steps": 600,
+    "num_generations": 16,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "beta": 0.0,
+    "learning_rate": 5e-06,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "max_prompt_length": 192,
+    "max_completion_length": 128,
+    "loss_type": "grpo",
+    "num_iterations": 1,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "microbatch_fallbacks": [
+      [
+        8,
+        4
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        2,
+        16
+      ]
+    ],
+    "gradient_checkpointing": true,
+    "kv_cache_sampling": true,
+    "logging_steps": 5,
+    "reward": "algorithmic_v1",
+    "max_repeats_per_stage": 3,
+    "stages": [
+      {
+        "name": "stage_a",
+        "steps": 300,
+        "weights": {
+          "MIXED": 0.8,
+          "PROCESS_PROGRESS": 0.2
+        }
+      },
+      {
+        "name": "stage_b",
+        "steps": 300,
+        "weights": {
+          "MIXED": 0.6,
+          "PROCESS_PROGRESS": 0.4
+        }
+      }
+    ],
+    "checkpoint_steps": [
+      50,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "inference": {
+    "max_new_tokens": 128,
+    "batch_size": 32,
+    "repetition_penalty": 1.0
+  },
+  "_meta": {
+    "created": "2026-12-11 18:17:29",
+    "command": "final01.py prepare --config configs/final01.json",
+    "phases": {
+      "sft_qvo": {
+        "status": "completed",
+        "started": "2026-12-11 18:17:46",
+        "seconds": 504.47062016800004,
+        "trainable_parameters": 995328
+      },
+      "sft_all_linear": {
+        "status": "completed",
+        "started": "2026-12-11 18:26:34",
+        "seconds": 654.74059951,
+        "trainable_parameters": 992256
+      },
+      "sft_select": {
+        "status": "completed",
+        "selected": "qvo_epoch2"
+      },
+      "screen": {
+        "status": "completed",
+        "classes": {
+          "MASTERED": 1717,
+          "MIXED": 82,
+          "PROCESS_PROGRESS": 1,
+          "DEAD": 0
+        },
+        "seconds": 435.2530715800001
+      },
+      "grpo": {
+        "status": "completed",
+        "micro_batch": [
+          8,
+          4
+        ],
+        "started": "2026-12-11 18:45:22",
+        "grpo_config_kwargs": {
+          "output_dir": "/kaggle/working/project2/experiments/final01/grpo/trainer",
+          "max_steps": 600,
+          "per_device_train_batch_size": 8,
+          "gradient_accumulation_steps": 4,
+          "num_generations": 16,
+          "max_prompt_length": 192,
+          "max_completion_length": 128,
+          "learning_rate": 5e-06,
+          "lr_scheduler_type": "cosine",
+          "warmup_ratio": 0.05,
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "top_k": null,
+          "repetition_penalty": 1.0,
+          "beta": 0.0,
+          "loss_type": "grpo",
+          "num_iterations": 1,
+          "fp16": true,
+          "bf16": false,
+          "gradient_checkpointing": true,
+          "gradient_checkpointing_kwargs": {
+            "use_reentrant": false
+          },
+          "use_vllm": false,
+          "logging_steps": 5,
+          "save_strategy": "no",
+          "report_to": "none",
+          "remove_unused_columns": false,
+          "seed": 42,
+          "shuffle_dataset": false,
+          "max_grad_norm": 1.0
+        },
+        "seconds": 3847.381068466
+      },
+      "select": {
+        "status": "completed",
+        "selected": "grpo_step_50"
+      },
+      "final": {
+        "status": "completed"
+      }
+    }
+  }
+}

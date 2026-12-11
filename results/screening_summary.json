@@ -1,0 +1,65 @@
+{
+  "questions": 1800,
+  "classes": {
+    "MASTERED": 1717,
+    "MIXED": 82,
+    "PROCESS_PROGRESS": 1,
+    "DEAD": 0
+  },
+  "by_template": {
+    "a*b+-c": {
+      "MASTERED": 240,
+      "MIXED": 59,
+      "PROCESS_PROGRESS": 1,
+      "DEAD": 0
+    },
+    "a+-b*c": {
+      "MASTERED": 298,
+      "MIXED": 2,
+      "PROCESS_PROGRESS": 0,
+      "DEAD": 0
+    },
+    "a+-b": {
+      "MASTERED": 595,
+      "MIXED": 5,
+      "PROCESS_PROGRESS": 0,
+      "DEAD": 0
+    },
+    "a*b": {
+      "MASTERED": 293,
+      "MIXED": 7,
+      "PROCESS_PROGRESS": 0,
+      "DEAD": 0
+    },
+    "(a-b)*c": {
+      "MASTERED": 291,
+      "MIXED": 9,
+      "PROCESS_PROGRESS": 0,
+      "DEAD": 0
+    }
+  },
+  "success_rate_histogram": {
+    "0": 1,
+    "1": 3,
+    "2": 6,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 16,
+    "7": 48,
+    "8": 1717
+  },
+  "mean_success_rate": 0.9874305555555556,
+  "mean_step_fraction": 0.9966174768518518,
+  "invalid_format_rate": 0.00020833333333333335,
+  "mean_completion_tokens": 40.80090277777778,
+  "seconds": 435.2530715800001,
+  "adapter": "/kaggle/working/project2/experiments/final01/sft_best/adapter",
+  "settings": {
+    "rollouts": 8,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "max_new_tokens": 128,
+    "prompts_per_batch": 16
+  }
+}

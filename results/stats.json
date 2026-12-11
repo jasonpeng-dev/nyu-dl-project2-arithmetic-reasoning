@@ -1,0 +1,73 @@
+{
+  "selected_checkpoint": "grpo_step_50",
+  "sft_best": "qvo_epoch2",
+  "architecture": "qvo",
+  "trainable_parameters": 995328,
+  "final_validation_accuracy": {
+    "overall": 0.9933333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.98
+  },
+  "final_validation_templates": {
+    "a+-b": {
+      "accuracy": 1.0,
+      "correct": 100,
+      "n": 100
+    },
+    "a*b": {
+      "accuracy": 1.0,
+      "correct": 50,
+      "n": 50
+    },
+    "a+-b*c": {
+      "accuracy": 1.0,
+      "correct": 50,
+      "n": 50
+    },
+    "(a-b)*c": {
+      "accuracy": 1.0,
+      "correct": 50,
+      "n": 50
+    },
+    "a*b+-c": {
+      "accuracy": 0.96,
+      "correct": 48,
+      "n": 50
+    }
+  },
+  "sft_best_validation_accuracy": {
+    "overall": 0.99,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.97
+  },
+  "submission_rows": 600,
+  "invalid_format_test_predictions": 0,
+  "sft_seconds_incl_validation": 1159.2112196780001,
+  "grpo_seconds": 3847.381068466,
+  "gpu": "Tesla T4",
+  "peak_allocated_gib": 2.797055721282959,
+  "mean_reward": 1.305183881421884,
+  "last_reward": 1.3266015529632569,
+  "mean_reward_std": 0.14899914355948565,
+  "last_reward_std": 0.10180666744709015,
+  "mean_frac_reward_zero_std": 0.5983333333333333,
+  "last_frac_reward_zero_std": 0.8,
+  "mean_completions_mean_length": 79.31776041666667,
+  "last_completions_mean_length": 66.0,
+  "mean_completions_clipped_ratio": 0.00020833333333333335,
+  "last_completions_clipped_ratio": 0.0,
+  "mean_loss": 0.0,
+  "last_loss": -0.0,
+  "mean_grad_norm": 0.3750579960644245,
+  "last_grad_norm": 0.0,
+  "mean_rewards_alg_final_correct_mean": 0.9111979166666667,
+  "last_rewards_alg_final_correct_mean": 0.93125,
+  "mean_rewards_alg_process_mean": 0.3440193086862564,
+  "last_rewards_alg_process_mean": 0.3453515589237213,
+  "mean_rewards_alg_scratchpad_mean": 0.029978124306847653,
+  "last_rewards_alg_scratchpad_mean": 0.029999999329447746,
+  "mean_rewards_alg_format_mean": 0.01998854123055935,
+  "last_rewards_alg_format_mean": 0.019999999552965164
+}

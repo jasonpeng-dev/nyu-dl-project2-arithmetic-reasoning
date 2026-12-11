@@ -1,0 +1,8 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "prompt": "final01",
+  "max_new_tokens": 128,
+  "decoding": "greedy, one completion per question",
+  "parser": "reward.parse_answer",
+  "repetition_penalty": 1.0
+}

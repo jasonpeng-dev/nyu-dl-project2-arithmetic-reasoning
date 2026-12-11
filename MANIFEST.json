@@ -1,0 +1,444 @@
+{
+ "_about": "SHA256 of every release file (key 'files'), plus where each copied file came from. Rewrite the hashes with: python scripts/verify_release.py --update-manifest",
+ "source_artifact": {
+  "file": "final_run_artifacts (2).zip",
+  "description": "output archive of the Final01 Kaggle run (one Tesla T4, cuda:0), written by the last cell of notebooks/Project2_Kaggle.ipynb",
+  "sha256": "066394d7b5dc91a9139eb9785927b93f5dc24deb3c3e07c7181771fb1ac64e13",
+  "bytes": 67774564,
+  "entries": 181,
+  "crc_ok": true,
+  "selected_checkpoint": "grpo_step_50",
+  "note": "experiments/final01/final/adapter/adapter_model.safetensors is byte-identical to experiments/final01/grpo/checkpoints/step_50/adapter/adapter_model.safetensors in the same archive; root submission.csv, experiments/final01/submission.csv and experiments/final01/final/submission.csv are byte-identical."
+ },
+ "provenance": {
+  "EXPERIMENTS.md": {
+   "source": "artifact",
+   "path": "code/EXPERIMENTS.md"
+  },
+  "REFERENCES.md": {
+   "source": "artifact",
+   "path": "code/REFERENCES.md"
+  },
+  "adapter/adapter_config.json": {
+   "source": "artifact",
+   "path": "experiments/final01/final/adapter/adapter_config.json"
+  },
+  "adapter/adapter_model.safetensors": {
+   "source": "artifact",
+   "path": "experiments/final01/final/adapter/adapter_model.safetensors"
+  },
+  "adapter/inference_config.json": {
+   "source": "artifact",
+   "path": "experiments/final01/final/adapter/inference_config.json"
+  },
+  "baseline.py": {
+   "source": "artifact",
+   "path": "code/baseline.py"
+  },
+  "configs/exp01_group8.json": {
+   "source": "artifact",
+   "path": "code/configs/exp01_group8.json"
+  },
+  "configs/final01.json": {
+   "source": "artifact",
+   "path": "code/configs/final01.json"
+  },
+  "configs/max01.json": {
+   "source": "artifact",
+   "path": "code/configs/max01.json"
+  },
+  "configs/official_baseline.json": {
+   "source": "artifact",
+   "path": "code/configs/official_baseline.json"
+  },
+  "configs/smoke.json": {
+   "source": "artifact",
+   "path": "code/configs/smoke.json"
+  },
+  "exp_utils.py": {
+   "source": "artifact",
+   "path": "code/exp_utils.py"
+  },
+  "experiment.py": {
+   "source": "artifact",
+   "path": "code/experiment.py"
+  },
+  "final01.py": {
+   "source": "artifact",
+   "path": "code/final01.py"
+  },
+  "inference.py": {
+   "source": "artifact",
+   "path": "code/inference.py"
+  },
+  "max01.py": {
+   "source": "artifact",
+   "path": "code/max01.py"
+  },
+  "notebooks/Project2_Colab.ipynb": {
+   "source": "project",
+   "path": "Project2_Colab.ipynb"
+  },
+  "notebooks/Project2_Kaggle.ipynb": {
+   "source": "project",
+   "path": "Project2_Kaggle.ipynb"
+  },
+  "prompts.py": {
+   "source": "artifact",
+   "path": "code/prompts.py"
+  },
+  "requirements.txt": {
+   "source": "artifact",
+   "path": "code/requirements.txt"
+  },
+  "results/best_checkpoint.json": {
+   "source": "artifact",
+   "path": "experiments/final01/best_checkpoint.json"
+  },
+  "results/checkpoint_validation.csv": {
+   "source": "artifact",
+   "path": "experiments/final01/checkpoint_validation.csv"
+  },
+  "results/config.json": {
+   "source": "artifact",
+   "path": "experiments/final01/config.json"
+  },
+  "results/diagnostics.png": {
+   "source": "artifact",
+   "path": "experiments/final01/grpo/diagnostics.png"
+  },
+  "results/grpo_history.json": {
+   "source": "artifact",
+   "path": "experiments/final01/grpo/history.json"
+  },
+  "results/grpo_stats.json": {
+   "source": "artifact",
+   "path": "experiments/final01/grpo/stats.json"
+  },
+  "results/report_summary.json": {
+   "source": "artifact",
+   "path": "experiments/final01/report_summary.json"
+  },
+  "results/report_tables.csv": {
+   "source": "artifact",
+   "path": "experiments/final01/report_tables.csv"
+  },
+  "results/reward_curve.png": {
+   "source": "artifact",
+   "path": "experiments/final01/grpo/reward_curve.png"
+  },
+  "results/screening_summary.json": {
+   "source": "artifact",
+   "path": "experiments/final01/screening/summary.json"
+  },
+  "results/sft_selection.csv": {
+   "source": "artifact",
+   "path": "experiments/final01/sft_selection.csv"
+  },
+  "results/stats.json": {
+   "source": "artifact",
+   "path": "experiments/final01/stats.json"
+  },
+  "results/submission_check.json": {
+   "source": "artifact",
+   "path": "experiments/final01/final/submission_check.json"
+  },
+  "results/success_rate_histogram.png": {
+   "source": "artifact",
+   "path": "experiments/final01/screening/success_rate_histogram.png"
+  },
+  "results/train.log": {
+   "source": "artifact",
+   "path": "experiments/final01/train.log"
+  },
+  "results/validation_metrics.json": {
+   "source": "artifact",
+   "path": "experiments/final01/final/validation_metrics.json"
+  },
+  "reward.py": {
+   "source": "artifact",
+   "path": "code/reward.py"
+  },
+  "scratchpad.py": {
+   "source": "artifact",
+   "path": "code/scratchpad.py"
+  },
+  "screening.py": {
+   "source": "artifact",
+   "path": "code/screening.py"
+  },
+  "submission/submission.csv": {
+   "source": "artifact",
+   "path": "experiments/final01/final/submission.csv"
+  },
+  "tests/test_final01.py": {
+   "source": "project (identical to project2_kaggle_bundle.zip used by the run)",
+   "path": "tests/test_final01.py"
+  },
+  "tests/test_framework.py": {
+   "source": "project (identical to project2_kaggle_bundle.zip used by the run)",
+   "path": "tests/test_framework.py"
+  },
+  "tests/test_max01.py": {
+   "source": "project (identical to project2_kaggle_bundle.zip used by the run)",
+   "path": "tests/test_max01.py"
+  },
+  "variants.py": {
+   "source": "artifact",
+   "path": "code/variants.py"
+  }
+ },
+ "generated_here": {
+  "results/validation_comparison.png": "scripts/make_figures.py",
+  "results/checkpoint_accuracy.png": "scripts/make_figures.py",
+  "notebooks/results.ipynb": "scripts/build_results_notebook.py (executed on CPU, outputs saved)",
+  "results/kaggle_leaderboard.json": "Kaggle Public leaderboard accuracy, confirmed by the author on the Kaggle submissions page; private pending",
+  "adapter/README.md": "replaces the empty PEFT model-card template; the weights and configs are unchanged"
+ },
+ "files": {
+  ".gitattributes": {
+   "sha256": "1fba12903598c8091b8022a8b5138bfd4f71f157c67be88142a3a7dc4e71332b",
+   "bytes": 341
+  },
+  ".gitignore": {
+   "sha256": "45b52ee4694694bc499bd9c253df3c3ac2d846a18840913ec926de0894c22435",
+   "bytes": 634
+  },
+  "ACKNOWLEDGMENTS.md": {
+   "sha256": "68e27b826d8e1ae367bde20ba36a6bb0224d5273ca6f05d6e342b7effc5fea46",
+   "bytes": 3945
+  },
+  "EXPERIMENTS.md": {
+   "sha256": "fece89283f5113786242960fc023735e4825dc79cf18722dd01b87c646adc169",
+   "bytes": 14822
+  },
+  "README.md": {
+   "sha256": "b1afd7a9b6c4622195f908826b62ad82ca03ad843ade37d357731ecc6a928663",
+   "bytes": 15643
+  },
+  "REFERENCES.md": {
+   "sha256": "7cbbb960d9226bd3c69c19aa47d3bfdcf164b003146597f2d5cf0c93d9cc2b6e",
+   "bytes": 7676
+  },
+  "REPRODUCIBILITY.md": {
+   "sha256": "fe80af7ce4457a6004ff68a3aa6ebf5b7920eb33cc995d1dbade893d77d483c0",
+   "bytes": 11660
+  },
+  "adapter/README.md": {
+   "sha256": "b34f5f86ac634c9f18a3db6600857249c2301731def53a9ee6a75108f3a7fff8",
+   "bytes": 1838
+  },
+  "adapter/adapter_config.json": {
+   "sha256": "056f7b65ea9ce7fccfe6fc3e2d90f84df4398b6219a08977250f10672462eb88",
+   "bytes": 794
+  },
+  "adapter/adapter_model.safetensors": {
+   "sha256": "f051211da55ccacd1ec2d426af17ed8606237f09c68e82d613e7c872dbbdc71c",
+   "bytes": 4000072
+  },
+  "adapter/inference_config.json": {
+   "sha256": "083916ce6b07c14da569414073bc40b123e8602d9e880564d606712784cd9609",
+   "bytes": 213
+  },
+  "baseline.py": {
+   "sha256": "a2c29325d8790dc055e6b4c9f8eba487816b46cc3073794dec1ffdea1bcc1284",
+   "bytes": 5573
+  },
+  "configs/exp01_group8.json": {
+   "sha256": "dd8b1267936694ecd61f2b999246cbd24fd1fd41cdc2b8ff1c04a62b0a570296",
+   "bytes": 2348
+  },
+  "configs/final01.json": {
+   "sha256": "ad772311f89ad8cdf8c958472651e58961a6285032a2cec38a189dc10adf51cb",
+   "bytes": 3369
+  },
+  "configs/max01.json": {
+   "sha256": "c52e0934a763b1625824235be5bbfcba1b95cb73b6be5b4e28f491fecd051a25",
+   "bytes": 2923
+  },
+  "configs/official_baseline.json": {
+   "sha256": "41469cdf0ef416be254717d876f0ed57aefb56fcf995919aecea7b2bc439592d",
+   "bytes": 1247
+  },
+  "configs/smoke.json": {
+   "sha256": "1c52162d04989b6e84e2df957714188569b2bb05ac16fe8b45f8ef4e16f1ad67",
+   "bytes": 137
+  },
+  "data/README.md": {
+   "sha256": "b6afa2b3ca67064a08b8395e859fc07dc8377a30275e560e82f125ffa4508762",
+   "bytes": 2091
+  },
+  "exp_utils.py": {
+   "sha256": "ad78aaf54fb51016fe212e5c42cfc2c2824f5a83313a313f21b24e885dfe2d28",
+   "bytes": 17034
+  },
+  "experiment.py": {
+   "sha256": "d63c3315514c326bf916be948cce5fffcbadc922c751d522edd638ed178c949f",
+   "bytes": 35595
+  },
+  "final01.py": {
+   "sha256": "3c2149cd67391d7a5d09357c0a2869f2117248f458ea1f84bfb11b676ad84c09",
+   "bytes": 53636
+  },
+  "inference.py": {
+   "sha256": "9ec470b3e1cfdbf54f96f377258529dc2747c85658dde12815999ccab810e1f8",
+   "bytes": 13905
+  },
+  "max01.py": {
+   "sha256": "9db9125937293014e1d3281d482c0d1c6d42f74006cc5d5b457697069a0067e5",
+   "bytes": 41998
+  },
+  "notebooks/Project2_Colab.ipynb": {
+   "sha256": "066de4dae3c9343138b64ae8da474ff847851b4c10c89771baefc092708b4914",
+   "bytes": 17120
+  },
+  "notebooks/Project2_Kaggle.ipynb": {
+   "sha256": "9999cdfa609ecd14f0edac503ca2bea73b30e9a9aeeeddfdd6ef622639e7dfa9",
+   "bytes": 21034
+  },
+  "notebooks/results.ipynb": {
+   "sha256": "c079440bef68eafeb06265d7085d7f7a38a52b4586a327edb375c799a137d38b",
+   "bytes": 918282
+  },
+  "prompts.py": {
+   "sha256": "182af755a984452e6d0cf42345d42d81c02df7fffa22be56d04df3b1f0001806",
+   "bytes": 1780
+  },
+  "requirements.txt": {
+   "sha256": "20d0643050fe6ed5b33c2bd7cc4187245ab1df8c3c05faacbac313843bd73df9",
+   "bytes": 80
+  },
+  "results/best_checkpoint.json": {
+   "sha256": "13379813f406ff0999acee612ea94a931f3a8b815c73c0cb69fefe6d21b26613",
+   "bytes": 1542
+  },
+  "results/checkpoint_accuracy.png": {
+   "sha256": "91bc44fbd68a19d6f850248780b169e71a53cba5ff475b3405faea1a468e6dda",
+   "bytes": 64001
+  },
+  "results/checkpoint_validation.csv": {
+   "sha256": "197954dd4dcef040dc759eebeb7d55b7acd444ba1eff650c4d3ca80a38a46021",
+   "bytes": 815
+  },
+  "results/config.json": {
+   "sha256": "74c05eda708490a16edbedab1c9342592853e9a10dce4430b61601e5ccf64e9f",
+   "bytes": 6200
+  },
+  "results/diagnostics.png": {
+   "sha256": "90e5fed9372fc239da2aaf5da1b862f84c145e90be0464a471d9d2f692a5fdfb",
+   "bytes": 401229
+  },
+  "results/grpo_history.json": {
+   "sha256": "2c23b5bf112b65e5bfd8239cca6e741e925e445aab2a61efab5aed4f12520192",
+   "bytes": 138697
+  },
+  "results/grpo_stats.json": {
+   "sha256": "2994c125ee77b99b6de4a3d918c8eac3ccc473e46f97e44ccf862ea31c339a93",
+   "bytes": 3910
+  },
+  "results/kaggle_leaderboard.json": {
+   "sha256": "8d571201895d41dd7aed732bd63f8f0a2297efc6c96abcdcf2ca3ca3f38b092f",
+   "bytes": 790
+  },
+  "results/report_summary.json": {
+   "sha256": "34b725d704736fcff8a1a0b5d4f93a46ccd5c0e7db401fb2d92453d7f24c6a99",
+   "bytes": 17981
+  },
+  "results/report_tables.csv": {
+   "sha256": "3568b56860a2113b03354440bfe593037317015b6a5b53c9c7da4d51f535cb51",
+   "bytes": 1857
+  },
+  "results/reward_curve.png": {
+   "sha256": "66e87217a9bc245e2c893dfc478e2832239f335c02f387782008993f98311beb",
+   "bytes": 84917
+  },
+  "results/screening_summary.json": {
+   "sha256": "b4a608dac8f89209005d7fbd019e018c73c61f611e852b82cf4c3da93b4c7616",
+   "bytes": 1265
+  },
+  "results/sft_selection.csv": {
+   "sha256": "d290dfbab675c01880074881fee0cd77edfa9241e9d0ab7eb1e676e787d1eb23",
+   "bytes": 927
+  },
+  "results/stats.json": {
+   "sha256": "c5ab9132135217c24f8af1e787a46191a271fc350328c4dcb05cccf43b6ec350",
+   "bytes": 2026
+  },
+  "results/submission_check.json": {
+   "sha256": "7b626b0ff0d5825aa298317093949ec499cc4d0b32ea8cbdd05c57e00759081f",
+   "bytes": 506
+  },
+  "results/success_rate_histogram.png": {
+   "sha256": "39f2d8c485ab34851c5db2b471fee16dc327b036c0469c2af2e71992b3a21756",
+   "bytes": 35345
+  },
+  "results/train.log": {
+   "sha256": "daec6179fdbf46be12cd341d99046b0086326ae8fc06e3a0285225df4e724e80",
+   "bytes": 225088
+  },
+  "results/validation_comparison.png": {
+   "sha256": "f92b5b227ce0b931d99f2b7f5e9127f8e68b6397274ed59971dd69e8905d6651",
+   "bytes": 52228
+  },
+  "results/validation_metrics.json": {
+   "sha256": "9c4baf424314276679edaa766e3a69d790578464a001775305794a9e652eddb2",
+   "bytes": 1585
+  },
+  "reward.py": {
+   "sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+   "bytes": 1425
+  },
+  "scratchpad.py": {
+   "sha256": "7f1e434dc4f586c57ea1e54f6363fcbd916c50d9355e177efcfddc8a738b9850",
+   "bytes": 9155
+  },
+  "screening.py": {
+   "sha256": "ab56c624b59a3921f2a5df569e5369f95aabd5d2c6a8e66ac9b6c8dea9e39663",
+   "bytes": 9999
+  },
+  "scripts/build_kaggle_bundle.py": {
+   "sha256": "2497ce726e4bedb4d2810ccb1e3272daf98f6c932fdac7f5a9f17ca27a464b16",
+   "bytes": 6891
+  },
+  "scripts/build_results_notebook.py": {
+   "sha256": "561bd7c89e478be0c3592ccfbc5e73c9602be19b218b92356c0c0464bd558ff4",
+   "bytes": 16280
+  },
+  "scripts/make_figures.py": {
+   "sha256": "533951b410d204fd16f366f7fabee95c532f434bb48458ad1d427ce3bf9dc7ab",
+   "bytes": 4248
+  },
+  "scripts/verify_release.py": {
+   "sha256": "4581792890cb17cf65f3321252865e69c52b7f433449bd09a97b8080135e9c6b",
+   "bytes": 23623
+  },
+  "submission/submission.csv": {
+   "sha256": "0ca8fd3b2d5f1640a813cf0cbe8bfbb5f6bd2bf49fc1e706f0cc8e01b808bb8d",
+   "bytes": 8799
+  },
+  "tests/test_final01.py": {
+   "sha256": "f7b08197c0531c57550464a2a3afd9b0f27c9c60ea787539ab90d3c743540737",
+   "bytes": 23009
+  },
+  "tests/test_framework.py": {
+   "sha256": "be405f6a51b192bad0068d90c2453a4af75f25c6cf8f9931759e39a9d7bbe162",
+   "bytes": 14761
+  },
+  "tests/test_max01.py": {
+   "sha256": "27d234f77e459dbb02bb91daf8f46c1ccd65bd7d3c5699141c6742985ed06024",
+   "bytes": 19151
+  },
+  "tests/test_release.py": {
+   "sha256": "59f6c3c2849939e83050a58ab7ba0d4cef1832145cfc36b75e9ff2fa9b579e9c",
+   "bytes": 4970
+  },
+  "variants.py": {
+   "sha256": "cb897e65a3668b3b98e781b299f72948ad7bfd18f681cf7ed9c7698636f88b06",
+   "bytes": 6609
+  }
+ },
+ "removed_from_release": {
+  "results/validation_predictions.csv": "per-question validation questions and labels; not republished (still in the run artifact)",
+  "results/validation_traces.jsonl": "per-question validation completions with labels; not republished (still in the run artifact)"
+ }
+}

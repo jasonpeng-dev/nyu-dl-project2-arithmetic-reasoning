@@ -1,0 +1,17 @@
+{
+ "_note": "Kaggle Public leaderboard accuracy, confirmed by the author on the Kaggle submissions page; not computed by any code in this repository. The public leaderboard covers about 30% of test.csv (180 of 600 questions); 0.98888 is equivalent to 178/180 on that part. The true number correct on all 600 test questions is unknown. The private score is pending until the competition ends.",
+ "submission_sha256": "0ca8fd3b2d5f1640a813cf0cbe8bfbb5f6bd2bf49fc1e706f0cc8e01b808bb8d",
+ "public": {
+  "score": 0.98888,
+  "correct": 178,
+  "questions": 180,
+  "fraction_of_test": 0.3,
+  "metric": "Kaggle Public leaderboard accuracy",
+  "source": "Kaggle submissions page, confirmed by the author"
+ },
+ "private": {
+  "status": "pending",
+  "score": null
+ },
+ "full_test_correct": "unknown"
+}

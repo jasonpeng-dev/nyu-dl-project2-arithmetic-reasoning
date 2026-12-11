@@ -1,0 +1,5 @@
+# Keep every file byte-for-byte as released (the SHA256 manifest depends on it): no end-of-line conversion.
+# Some files from the run use CRLF line endings; that is not a whitespace error.
+* -text whitespace=cr-at-eol
+# The raw training log is kept exactly as written by the run (tqdm progress lines included).
+results/train.log -whitespace

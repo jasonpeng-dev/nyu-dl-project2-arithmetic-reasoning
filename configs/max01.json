@@ -1,0 +1,69 @@
+{
+  "_title": "Max01: SFT warm start + q/v/o LoRA near the 1M budget + long staged GRPO with a shaped reward + checkpoint selection",
+  "_changes_vs_official_baseline": [
+    "SFT warm start on the 1,800 train.csv rows, target = 'FINAL: <official answer>' (no synthetic reasoning, no new problems)",
+    "LoRA on q_proj + v_proj + o_proj, rank 9, alpha 18: 995,328 trainable parameters (baseline: q/v rank 8, 540,672); real count checked before training",
+    "New fixed prompt 'max01' (integer arithmetic, order of operations, parentheses, concise reasoning, FINAL line), the same for training, validation and test",
+    "GRPO group size G = 8 (baseline 4)",
+    "Shaped training reward shaped_v1: 1.0 exact, 0.0 invalid, 0.10 + 0.30 * closeness for wrong answers (baseline: 1.0 / 0.1 / 0.0)",
+    "GRPO 1,000 optimizer steps from the SFT adapter (baseline: 150 steps from a fresh adapter)",
+    "Curriculum from existing train rows only: stage A (300 steps) easy/medium/hard 20/50/30%, stage B (700 steps) 10/35/55% (baseline: uniform)",
+    "KL beta 0.01, measured against the frozen SFT adapter (baseline: 0.02 against the base model)",
+    "GRPO lr 1e-5 with cosine schedule and 5% warmup; temperature 1.05; max completion 96 tokens (baseline: 2e-5 linear, 0.9, 64)",
+    "Checkpoints at steps 250/500/750/1000 plus SFT-only are scored on validation; the single best checkpoint is submitted",
+    "Inference: same rules (one greedy completion, fixed prompt, fixed parser), max 128 new tokens (baseline: 64)"
+  ],
+  "name": "max01",
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "seed": 42,
+  "prompt": "max01",
+  "lora": {
+    "rank": 9,
+    "alpha": 18,
+    "dropout": 0.0,
+    "target_modules": ["q_proj", "v_proj", "o_proj"]
+  },
+  "sft": {
+    "target_format": "final_only",
+    "epochs": 3,
+    "learning_rate": 1e-4,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "max_length": 128,
+    "per_device_batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "log_every": 10
+  },
+  "grpo": {
+    "steps": 1000,
+    "num_generations": 8,
+    "temperature": 1.05,
+    "top_p": 1.0,
+    "top_k": null,
+    "beta": 0.01,
+    "kl_reference": "sft",
+    "learning_rate": 1e-5,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "max_prompt_length": 128,
+    "max_completion_length": 96,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "loss_type": "grpo",
+    "num_iterations": 1,
+    "gradient_checkpointing": true,
+    "logging_steps": 5,
+    "reward": "shaped_v1",
+    "stages": [
+      {"name": "stage_a", "steps": 300, "weights": {"easy": 0.20, "medium": 0.50, "hard": 0.30}},
+      {"name": "stage_b", "steps": 700, "weights": {"easy": 0.10, "medium": 0.35, "hard": 0.55}}
+    ],
+    "checkpoint_steps": [250, 500, 750, 1000]
+  },
+  "inference": {
+    "max_new_tokens": 128,
+    "batch_size": 16
+  }
+}

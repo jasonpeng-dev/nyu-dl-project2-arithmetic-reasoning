@@ -1,0 +1,20 @@
+{
+  "rows": 600,
+  "expected_rows": 600,
+  "ids_ok": true,
+  "in_test_order": true,
+  "invalid_format_predictions": 0,
+  "errors": [],
+  "inference": {
+    "gpu": "Tesla T4",
+    "dtype": "float16",
+    "adapter": "/kaggle/working/project2/experiments/final01/final/adapter",
+    "adapter_parameters": 995328,
+    "prompt": "final01",
+    "max_new_tokens": 128,
+    "batch_size": 32,
+    "decoding": "greedy, 1 completion per question",
+    "seconds": 81.87883333000082,
+    "repetition_penalty": 1.0
+  }
+}

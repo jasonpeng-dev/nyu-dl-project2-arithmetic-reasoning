@@ -1,0 +1,80 @@
+{
+  "n": 300,
+  "accuracy": {
+    "overall": 0.9933333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.98
+  },
+  "by_level": {
+    "overall": {
+      "accuracy": 0.9933333333333333,
+      "correct": 298,
+      "n": 300,
+      "invalid_format": 0
+    },
+    "easy": {
+      "accuracy": 1.0,
+      "correct": 100,
+      "n": 100,
+      "invalid_format": 0
+    },
+    "medium": {
+      "accuracy": 1.0,
+      "correct": 100,
+      "n": 100,
+      "invalid_format": 0
+    },
+    "hard": {
+      "accuracy": 0.98,
+      "correct": 98,
+      "n": 100,
+      "invalid_format": 0
+    }
+  },
+  "mean_completion_tokens": 41.083333333333336,
+  "truncated_fraction": 0.0,
+  "inference": {
+    "gpu": "Tesla T4",
+    "dtype": "float16",
+    "adapter": "/kaggle/working/project2/experiments/final01/final/adapter",
+    "adapter_parameters": 995328,
+    "prompt": "final01",
+    "max_new_tokens": 128,
+    "batch_size": 32,
+    "decoding": "greedy, 1 completion per question",
+    "seconds": 40.72974547400008,
+    "repetition_penalty": 1.0
+  },
+  "time": "2026-12-11 19:56:23",
+  "templates": {
+    "a+-b": {
+      "accuracy": 1.0,
+      "correct": 100,
+      "n": 100
+    },
+    "a*b": {
+      "accuracy": 1.0,
+      "correct": 50,
+      "n": 50
+    },
+    "a+-b*c": {
+      "accuracy": 1.0,
+      "correct": 50,
+      "n": 50
+    },
+    "(a-b)*c": {
+      "accuracy": 1.0,
+      "correct": 50,
+      "n": 50
+    },
+    "a*b+-c": {
+      "accuracy": 0.96,
+      "correct": 48,
+      "n": 50
+    }
+  },
+  "invalid_format": 0,
+  "scratchpad_fraction": 1.0,
+  "max_completion_tokens": 99
+}

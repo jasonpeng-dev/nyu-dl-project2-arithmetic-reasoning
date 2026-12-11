@@ -1,0 +1,53 @@
+{
+  "_title": "Experiment 01: larger GRPO group (G = 4 -> 8), same training questions",
+  "_why": [
+    "Official baseline: mean frac_reward_zero_std ~= 0.713, i.e. ~71% of GRPO groups gave every completion the same reward.",
+    "A group with zero reward spread has zero advantage, so it contributes no policy-gradient signal.",
+    "With more samples per question it is more likely that at least one completion differs: for a question solved 90% of the time, P(all correct) is 0.66 with 4 samples but 0.43 with 8; for one solved 10% of the time, P(none correct) drops from 0.66 to 0.43.",
+    "Expected effect: lower frac_reward_zero_std and a better per-question advantage estimate."
+  ],
+  "_controlled": [
+    "per_device_train_batch_size 2 -> 4 is only bookkeeping: it keeps 2 prompts per optimizer step (2 prompts x 8 = 16 completions), so with seed 42 the trainer sees exactly the same 300 training questions in the same order as the baseline.",
+    "Everything else is identical to configs/official_baseline.json: model, LoRA (r=8, alpha=16, q_proj+v_proj, 540,672 params), lr 2e-5, 150 steps, temperature 0.9, beta 0.02, max_completion_length 64, official reward, official prompt, all of train.csv, seed 42, and identical greedy inference (64 new tokens).",
+    "Cost: about twice as many sampled completions per step, so roughly 2x training time."
+  ],
+  "name": "exp01_group8",
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "seed": 42,
+  "lora_rank": 8,
+  "lora_alpha": null,
+  "lora_dropout": 0.0,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "learning_rate": 2e-05,
+  "steps": 150,
+  "num_generations": 8,
+  "temperature": 0.9,
+  "top_p": 1.0,
+  "top_k": null,
+  "beta": 0.02,
+  "max_prompt_length": 128,
+  "max_completion_length": 64,
+  "per_device_train_batch_size": 4,
+  "gradient_accumulation_steps": 4,
+  "loss_type": "grpo",
+  "num_iterations": 1,
+  "gradient_checkpointing": true,
+  "logging_steps": 5,
+  "epsilon": null,
+  "scale_rewards": null,
+  "repetition_penalty": null,
+  "lr_scheduler_type": null,
+  "warmup_ratio": null,
+  "weight_decay": null,
+  "max_grad_norm": null,
+  "optim": null,
+  "reward": "official",
+  "sampling": "official",
+  "prompt": "official",
+  "train_data": "train.csv",
+  "inference_max_new_tokens": 64,
+  "inference_batch_size": 8
+}
