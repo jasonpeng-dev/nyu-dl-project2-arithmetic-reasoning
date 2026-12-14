@@ -219,8 +219,8 @@ The saved outputs of this run are in `results/`, the selected adapter is in `ada
 
 - Timings: qvo SFT 504.47 s, all-linear SFT 654.74 s (both 1,159.21 s), screening 435.25 s, GRPO 3,847.38 s.
   Approximately 102 minutes end-to-end on one Tesla T4, excluding Kaggle version finalization.
-- Kaggle Public leaderboard accuracy: 0.98888 (equivalent to 178/180 on the public part; confirmed on the Kaggle
-  submissions page). The number correct on all 600 test questions is unknown, and the private score is pending.
+- Kaggle Public leaderboard accuracy: 0.98888 (178/180) and Kaggle Private leaderboard accuracy: 0.99285
+  (417/420), confirmed by the author on Kaggle; 595/600 (99.17%) on all 600 test questions; final leaderboard rank 34.
 - Only one PROCESS_PROGRESS question existed, so each GRPO stage drew 597 MIXED and 3 PROCESS_PROGRESS prompts (at
   most 3 repeats per question). The shortfall was filled from MIXED, as designed.
 - The two remaining validation errors are both `a*b-c`: a borrow error in the final subtraction (`78 * 97 - 68`),

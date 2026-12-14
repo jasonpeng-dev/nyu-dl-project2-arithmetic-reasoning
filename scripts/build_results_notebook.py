@@ -26,9 +26,10 @@ few seconds:
 - no test answers are read or computed. The submission is checked for **format only**.
 
 All Final01 numbers come from the files written by the final Final01 Kaggle run. Section 3 states where each
-earlier-run number comes from. The Kaggle Public leaderboard accuracy was confirmed by the author on the Kaggle
-submissions page and is stored in `results/kaggle_leaderboard.json`. Per-question validation files are not part of
-this repository; the examples come from the small `representative_examples` set saved in `report_summary.json`.
+earlier-run number comes from. The final Kaggle Public and Private leaderboard accuracies and the final rank were
+confirmed by the author on Kaggle and are stored in `results/kaggle_leaderboard.json`. Per-question validation
+files are not part of this repository; the examples come from the small `representative_examples` set saved in
+`report_summary.json`.
 """),
     ('code', r"""
 import csv, hashlib, json, math, re, struct, warnings
@@ -235,15 +236,20 @@ sc_saved = J(RES / 'submission_check.json')
 print('run-time check:', {k: sc_saved[k] for k in ('rows', 'ids_ok', 'in_test_order', 'invalid_format_predictions', 'errors')})
 print('sha256', hashlib.sha256(sub_path.read_bytes()).hexdigest())
 """),
-    ('md', '## 11. What is known about test performance'),
+    ('md', '## 11. Test performance on the Kaggle leaderboard'),
     ('code', r"""
-pub = leaderboard['public']
+pub, prv = leaderboard['public'], leaderboard['private']
+assert pub['correct'] + prv['correct'] == leaderboard['full_test_correct']
+assert pub['questions'] + prv['questions'] == leaderboard['full_test_questions'] == 600
 known = pd.DataFrame([
     ('Validation (300 questions, measured by the run)', f"{lv['overall']['correct']}/{lv['overall']['n']} = {100 * lv['overall']['accuracy']:.2f}%"),
-    ('Kaggle Public leaderboard accuracy (~30% of test; confirmed on the Kaggle submissions page)',
-     f"{pub['score']} (equivalent to {pub['correct']}/{pub['questions']} on the public part)"),
-    ('All 600 test questions', 'true number correct is unknown'),
-    ('Kaggle Private leaderboard', leaderboard['private']['status']),
+    ('Kaggle Public leaderboard accuracy (180 test questions; confirmed on Kaggle)',
+     f"{pub['score']} ({pub['correct']}/{pub['questions']})"),
+    ('Kaggle Private leaderboard accuracy (420 test questions; confirmed on Kaggle)',
+     f"{prv['score']} ({prv['correct']}/{prv['questions']})"),
+    ('All 600 test questions (public + private)',
+     f"{leaderboard['full_test_correct']}/{leaderboard['full_test_questions']} = {100 * leaderboard['full_test_correct'] / leaderboard['full_test_questions']:.2f}%"),
+    ('Final leaderboard rank', str(leaderboard['final_rank'])),
 ], columns=['measure', 'value']).set_index('measure')
 known
 """),

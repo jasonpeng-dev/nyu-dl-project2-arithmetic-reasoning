@@ -51,5 +51,5 @@ ChatGPT/Codex assisted with experimental planning, rule interpretation, result a
 final experiments were launched by the author, model selection followed the saved validation results, and the
 author takes responsibility for the submitted code and results.
 
-Every reported metric comes from the saved run outputs in `results/`. The one exception is the Kaggle Public
-leaderboard accuracy, which is recorded in `results/kaggle_leaderboard.json`.
+Every reported metric comes from the saved run outputs in `results/`. The exceptions are the Kaggle Public and
+Private leaderboard accuracies and the final rank, which are recorded in `results/kaggle_leaderboard.json`.

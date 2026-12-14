@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'MANIFEST.json'
+REPO_URL = 'https://github.com/jasonpeng-dev/nyu-dl-project2-arithmetic-reasoning'
 
 REQUIRED = [
     'README.md', 'REPRODUCIBILITY.md', 'ACKNOWLEDGMENTS.md', 'REFERENCES.md', 'EXPERIMENTS.md', MANIFEST,
@@ -332,10 +333,19 @@ def check_text_hygiene(files):
 
 def check_docs():
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    need = ['PUBLIC_REPOSITORY_URL_TO_BE_ADDED_AFTER_COMPETITION', '298/300', '99.33', '995,328', '0.98888',
-            '178/180', 'pending', 'grpo_step_50']
-    check('README has the key numbers, the URL placeholder and "Private: pending"',
+    need = ['298/300', '99.33', '995,328', '0.98888', '178/180', '0.99285', '417/420', '595/600', '99.17',
+            'grpo_step_50']
+    check('README has the key numbers, including the final Public/Private leaderboard results',
           all(n in readme for n in need), str([n for n in need if n not in readme]))
+    check('README: Repository line is the public GitHub URL',
+          re.search(r'^\*\*Repository:\*\* ' + re.escape(REPO_URL) + r'\s*$', readme, re.M) is not None)
+    check('README states the final leaderboard rank 34', re.search(r'rank[^\n]{0,20}\b34\b', readme, re.I) is not None)
+    stale = re.compile(r'PUBLIC_REPOSITORY_URL|pending|private score is unknown|private unknown', re.I)
+    stale_hits = [f for f in ('README.md', 'REPRODUCIBILITY.md', 'EXPERIMENTS.md', 'ACKNOWLEDGMENTS.md',
+                              'report/README.md', 'notebooks/results.ipynb', 'results/kaggle_leaderboard.json')
+                  if (ROOT / f).is_file() and stale.search((ROOT / f).read_text(encoding='utf-8'))]
+    check('no URL placeholder or "pending"/"unknown" leaderboard wording in the result documents', not stale_hits,
+          str(stale_hits))
     docs = {f: (ROOT / f).read_text(encoding='utf-8') for f in ('README.md', 'REPRODUCIBILITY.md')}
     phrase = 'approximately 102 minutes end-to-end on one tesla t4, excluding kaggle version finalization'
     check('README and REPRODUCIBILITY: run time stated as approximately 102 minutes excl. version finalization',
@@ -346,8 +356,12 @@ def check_docs():
     loose = [f for f, t in docs.items() if re.search(r'test(-set)? accuracy[^.\n]{0,30}98\.88', t, re.I)]
     check('the public score is never called plain "test accuracy"', not loose, str(loose))
     lb = load_json('results/kaggle_leaderboard.json')
-    check('leaderboard file: public 178/180, private pending',
-          lb['public']['correct'] == 178 and lb['public']['questions'] == 180 and lb['private']['status'] == 'pending')
+    pub, prv = lb['public'], lb['private']
+    check('leaderboard file: Public 0.98888 (178/180), Private 0.99285 (417/420), 595/600, rank 34',
+          pub['score'] == 0.98888 and pub['correct'] == 178 and pub['questions'] == 180
+          and prv['status'] == 'final' and prv['score'] == 0.99285 and prv['correct'] == 417
+          and prv['questions'] == 420 and lb['full_test_correct'] == 595 == pub['correct'] + prv['correct']
+          and lb['full_test_questions'] == 600 and lb['final_rank'] == 34)
 
 
 def write_manifest(files):

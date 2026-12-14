@@ -2,7 +2,7 @@
 
 **Author:** Zishen Peng. NYU Deep Learning, Fall 2026, Project 2.
 
-**Repository:** PUBLIC_REPOSITORY_URL_TO_BE_ADDED_AFTER_COMPETITION
+**Repository:** https://github.com/jasonpeng-dev/nyu-dl-project2-arithmetic-reasoning
 
 This project fine-tunes a LoRA adapter of at most 1,000,000 parameters on `Qwen/Qwen2.5-0.5B-Instruct` so that it
 evaluates integer expressions such as `66 * 78 - 26` exactly. The model writes a short, fixed-format scratchpad and
@@ -30,15 +30,18 @@ All numbers are validation accuracy on the 300 questions of `validation.csv`, ex
 
 | Final01 summary | |
 |---|---|
-| Kaggle Public leaderboard accuracy | **0.98888** (equivalent to 178/180 on the public part of the test set) |
-| Kaggle Private leaderboard | pending |
+| Kaggle Public leaderboard accuracy | **0.98888** (178/180, 98.888%) |
+| Kaggle Private leaderboard accuracy | **0.99285** (417/420, 99.285%) |
+| Combined test accuracy (public + private) | **595/600 (99.17%)** |
+| Final leaderboard rank | **34** |
 | Trainable parameters | 995,328 (LoRA on q/v/o, rank 9, alpha 18) |
 | Base model | Qwen2.5-0.5B-Instruct |
 | GPU | one Tesla T4 (Kaggle) |
 | Seed | 42 |
 
-The Kaggle public leaderboard uses about 30% of the 600 test questions. The number of correct answers on all 600
-test questions is **not known**, and the private score will only be known after the competition ends.
+The Kaggle public leaderboard uses 180 of the 600 test questions (about 30%) and the private leaderboard uses the
+other 420. Together the submission answers 595 of the 600 test questions correctly (99.17%), and it finished
+34th on the final leaderboard.
 
 By template (validation), the final adapter gets 100% on `a±b` (100/100), `a*b` (50/50), `a±b*c` (50/50) and
 `(a-b)*c` (50/50), and 96% on `a*b±c` (48/50). There are no invalid-format answers and no truncated completions.
@@ -55,7 +58,7 @@ By template (validation), the final adapter gets 100% on `a±b` (100/100), `a*b`
 | Frozen base 46.67%, Official GRPO 47.00% | saved records from early in the project, stored as the reference results in `results/report_summary.json` (`reference_validation_accuracy`) | The Final01 artifact does not contain their per-question outputs. The official configuration is still in `configs/official_baseline.json`. |
 | Group-8 48.33%, Max01 59.33% | `results/report_summary.json` | checked against the saved artifacts of those earlier runs (not included here) |
 | Final01 SFT 99.00%, Final01 final 99.33% | the final Final01 artifact: `results/best_checkpoint.json`, `validation_metrics.json`, `checkpoint_validation.csv`, `sft_selection.csv`, `stats.json` | fully checkable from the files in this repository |
-| Kaggle Public leaderboard accuracy 0.98888 | confirmed by the author on the Kaggle submissions page (`results/kaggle_leaderboard.json`) | equivalent to 178/180 on the public part. The true number correct on all 600 test questions is unknown, and the private score is pending. |
+| Kaggle Public leaderboard accuracy 0.98888, Kaggle Private leaderboard accuracy 0.99285, final rank 34 | confirmed by the author on Kaggle after the competition (`results/kaggle_leaderboard.json`) | equivalent to 178/180 on the public part and 417/420 on the private part, 595/600 (99.17%) in total. Not computed by any code in this repository. |
 
 `notebooks/results.ipynb` shows all of these on a CPU.
 
@@ -196,7 +199,7 @@ match the run, because padding can change fp16 numerics slightly.
 | `results/submission_check.json` | run-time submission format check |
 | `results/train.log` | the complete training log of the run |
 | `results/validation_comparison.png`, `checkpoint_accuracy.png` | figures re-drawn from the saved files (`scripts/make_figures.py`) |
-| `results/kaggle_leaderboard.json` | Kaggle Public leaderboard accuracy as confirmed on the Kaggle submissions page; private pending |
+| `results/kaggle_leaderboard.json` | final Kaggle Public and Private leaderboard accuracy and rank, as confirmed by the author on Kaggle |
 | `MANIFEST.json` | SHA256 of every file, plus the source of every copied file |
 
 Per-question validation predictions and traces are deliberately not included, so that the course validation
@@ -234,8 +237,8 @@ computed from them.
   steps 400–600. Selecting on validation is what kept the gain.
 - Screening found only one PROCESS_PROGRESS question, so both GRPO stages drew almost only MIXED questions
   (597 MIXED / 3 PROCESS_PROGRESS per stage). The planned 80/20 and 60/40 mixes could not be met.
-- The Kaggle Public leaderboard accuracy covers only about 30% of the test set (178/180). The private score and the accuracy on
-  all 600 questions are unknown.
+- On the test set, 5 of the 600 answers are still wrong (595/600: 178/180 public, 417/420 private). Test labels are
+  not available, so these errors cannot be inspected.
 - Exact reproduction is limited by GPU non-determinism. Sampling during screening and GRPO, and fp16 kernels on
   the T4, are not bit-identical between runs, so a re-run can select a different checkpoint or differ by a few
   questions.

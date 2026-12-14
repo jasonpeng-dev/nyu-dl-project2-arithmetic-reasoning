@@ -19,7 +19,7 @@ None are available, and nothing computes them.
 | Frozen base 46.67%, Official GRPO 47.00% | Saved records from early in the project, kept as the reference results in `results/report_summary.json`. The Final01 artifact does not contain their per-question outputs. The official configuration is still in `configs/official_baseline.json` and can be re-run with `experiment.py`. |
 | Group-8 48.33%, Max01 59.33% | `results/report_summary.json`; checked against the saved artifacts of those earlier runs, which are not included here. |
 | Final01 SFT 99.00%, Final01 final 99.33% | The final Final01 artifact (`results/`); fully checkable from the files in this repository. |
-| Kaggle Public leaderboard accuracy 0.98888 | Confirmed by the author on the Kaggle submissions page (`results/kaggle_leaderboard.json`). It is equivalent to 178/180 on the public part of the test set. The true number correct on all 600 test questions is unknown, and the private score is pending. |
+| Kaggle Public leaderboard accuracy 0.98888, Kaggle Private leaderboard accuracy 0.99285, final rank 34 | Confirmed by the author on Kaggle after the competition (`results/kaggle_leaderboard.json`). They are equivalent to 178/180 on the public part and 417/420 on the private part of the test set, 595/600 (99.17%) in total. They are not computed by any code in this repository. |
 
 Per-question validation predictions and traces are not included in this repository, so that the course
 validation questions and labels are not republished. A re-run writes them to `experiments/final01/`.

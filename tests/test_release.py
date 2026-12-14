@@ -91,6 +91,23 @@ class TestVerifyRelease(unittest.TestCase):
         self.assertFalse((ROOT / 'results' / 'validation_traces.jsonl').exists())
         self.assertNotIn('results/validation_predictions.csv', V.REQUIRED)
 
+    def test_final_leaderboard_results(self):
+        lb = json.loads((ROOT / 'results' / 'kaggle_leaderboard.json').read_text(encoding='utf-8'))
+        self.assertEqual((lb['public']['score'], lb['public']['correct'], lb['public']['questions']),
+                         (0.98888, 178, 180))
+        self.assertEqual((lb['private']['status'], lb['private']['score'], lb['private']['correct'],
+                          lb['private']['questions']), ('final', 0.99285, 417, 420))
+        self.assertEqual((lb['full_test_correct'], lb['full_test_questions'], lb['final_rank']), (595, 600, 34))
+
+    def test_readme_has_public_url_and_no_placeholder(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('**Repository:** ' + V.REPO_URL, readme)
+        self.assertEqual(V.REPO_URL, 'https://github.com/jasonpeng-dev/nyu-dl-project2-arithmetic-reasoning')
+        self.assertNotIn('PUBLIC_REPOSITORY_URL', readme)
+        self.assertNotRegex(readme, r'(?i)pending')
+        for s in ('0.98888', '178/180', '0.99285', '417/420', '595/600', '99.17%'):
+            self.assertIn(s, readme)
+
     def test_submission_csv_shape(self):
         with open(ROOT / 'submission' / 'submission.csv', encoding='utf-8', newline='') as f:
             rows = list(csv.reader(f))
