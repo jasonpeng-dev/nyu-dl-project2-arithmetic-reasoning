@@ -57,7 +57,7 @@ KEY_FILES = ['adapter/adapter_model.safetensors', 'adapter/adapter_config.json',
 DATA_CSVS = ('train.csv', 'validation.csv', 'test.csv', 'sample_submission.csv')
 FORBIDDEN_NAME = re.compile(
     r'(^|/)(blind_eval|blind_score\.py|experiments|__pycache__|\.pytest_cache|\.ipynb_checkpoints|\.cache|dist)(/|$)'
-    r'|\.zip$|\.pdf$|\.pt$|\.pth$|\.bin$|\.gguf$|\.onnx$|\.pkl$|(^|/)\.env$|kaggle\.json$|credentials'
+    r'|\.zip$|^(?!report/).*\.pdf$|\.pt$|\.pth$|\.bin$|\.gguf$|\.onnx$|\.pkl$|(^|/)\.env$|kaggle\.json$|credentials'
     r'|(^|/)(train|validation|test|sample_submission)\.csv$|submission \(|step_\d+|epoch_\d+|sft_best|sft_candidates'
     r'|validation_predictions|validation_traces|submission_traces|screening_samples',
     re.I)

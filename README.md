@@ -9,6 +9,12 @@ evaluates integer expressions such as `66 * 78 - 26` exactly. The model writes a
 ends with `FINAL: <integer>`. Training is supervised fine-tuning on canonical scratchpads of the provided training
 questions, followed by GRPO with exact rewards. Model selection uses validation only.
 
+## Project Report
+
+The final report is [`report/ZishenPeng_Project2_Report.pdf`](report/ZishenPeng_Project2_Report.pdf)
+(8 pages, the official submitted version). See [`report/README.md`](report/README.md) for an overview and the
+final public and private leaderboard results.
+
 ## Results
 
 All numbers are validation accuracy on the 300 questions of `validation.csv`, except the Kaggle rows.
