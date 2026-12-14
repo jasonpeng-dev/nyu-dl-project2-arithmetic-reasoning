@@ -32,10 +32,10 @@ def comparison_rows():
     pct = lambda d: [round(100 * d[k], 2) for k in ('overall', 'easy', 'medium', 'hard')]  # noqa: E731
     rows = [('Frozen base', *ref['Frozen base model']),
             ('Official GRPO', *ref['Official GRPO baseline']),
-            ('Group-8 GRPO', *ref['Exp01 group-8']),
-            ('Max01 best', *ref['Max01 GRPO best (step 250)']),
-            ('Final01 SFT-only', *pct(best['candidates']['sft_best'])),
-            ('Final01 final\n(' + best['selected'].replace('grpo_', 'GRPO ').replace('_', ' ') + ')',
+            ('G=8 variation', *ref['Exp01 group-8']),
+            ('Answer-only\nSFT + GRPO', *ref['Max01 GRPO best (step 250)']),
+            ('Scratchpad\nSFT only', *pct(best['candidates']['sft_best'])),
+            ('Scratchpad SFT\n+ GRPO (' + best['selected'].replace('grpo_', '').replace('_', ' ') + ')',
              *pct(best['validation_accuracy']))]
     return rows
 
@@ -78,7 +78,7 @@ def plot_checkpoints(path):
                        label='selected (validation only)', zorder=5)
     ax.set_ylim(94, 100.6)
     ax.set_ylabel('Validation accuracy (%)')
-    ax.set_title('Final01: SFT-only adapter and GRPO checkpoints')
+    ax.set_title('Scratchpad SFT adapter and GRPO checkpoints')
     ax.grid(axis='y', alpha=0.3)
     ax.legend(loc='lower left', fontsize=8)
     ax.spines[['top', 'right']].set_visible(False)

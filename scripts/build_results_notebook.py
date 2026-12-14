@@ -25,7 +25,7 @@ few seconds:
 - no Qwen model is loaded, and nothing is trained or generated;
 - no test answers are read or computed. The submission is checked for **format only**.
 
-All Final01 numbers come from the files written by the final Final01 Kaggle run. Section 3 states where each
+All numbers for the final method come from the files written by the final Kaggle run. Section 3 states where each
 earlier-run number comes from. The final Kaggle Public and Private leaderboard accuracies and the final rank were
 confirmed by the author on Kaggle and are stored in `results/kaggle_leaderboard.json`. Per-question validation
 files are not part of this repository; the examples come from the small `representative_examples` set saved in
@@ -107,27 +107,27 @@ pd.DataFrame([{'architecture': k, 'trainable_parameters': f"{v['trainable_parame
 
 | Rows | Source |
 |---|---|
-| Frozen base 46.67%, Official GRPO 47.00% | Saved records from early in the project, kept as the reference results in `report_summary.json`. The Final01 artifact does not contain their per-question outputs. The official configuration is still in `configs/official_baseline.json`. |
-| Group-8 48.33%, Max01 | `report_summary.json`; checked against the saved artifacts of those earlier runs (not included here). |
-| Final01 SFT 99.00%, Final01 final 99.33% | The final Final01 artifact (`best_checkpoint.json`); fully checkable in this repository. |
+| Frozen base 46.67%, Official GRPO 47.00% | Saved records from early in the project, kept as the reference results in `report_summary.json`. The final run artifact does not contain their per-question outputs. The official configuration is still in `configs/official_baseline.json`. |
+| Group-8 48.33%, answer-only SFT + GRPO | `report_summary.json`; checked against the saved artifacts of those earlier runs (not included here). |
+| Scratchpad SFT 99.00%, final 99.33% | The final run artifact (`best_checkpoint.json`); fully checkable in this repository. |
 """),
     ('code', r"""
 ref = report['reference_validation_accuracy']
 pct = lambda d: [round(100 * d[k], 2) for k in ('overall', 'easy', 'medium', 'hard')]
 EARLY = 'early-project record (report_summary reference)'
 CHECKED = 'report_summary; checked against earlier artifact'
-FINAL = 'final Final01 artifact'
+FINAL = 'final run artifact'
 table = [('Frozen base model', *ref['Frozen base model'], EARLY),
          ('Official GRPO baseline', *ref['Official GRPO baseline'], EARLY),
          ('Group-8 variation', *ref['Exp01 group-8'], CHECKED),
-         ('Max01 SFT-only', *ref['Max01 SFT-only'], CHECKED),
-         ('Max01 best (GRPO step 250)', *ref['Max01 GRPO best (step 250)'], CHECKED),
-         ('Final01 SFT-only (qvo_epoch2)', *pct(best['candidates']['sft_best']), FINAL),
-         (f"Final01 final ({best['selected']})", *pct(best['validation_accuracy']), FINAL)]
+         ('Answer-only SFT only', *ref['Max01 SFT-only'], CHECKED),
+         ('Answer-only SFT + GRPO (best, step 250)', *ref['Max01 GRPO best (step 250)'], CHECKED),
+         ('Scratchpad SFT only (qvo_epoch2)', *pct(best['candidates']['sft_best']), FINAL),
+         (f"Final: scratchpad SFT + GRPO ({best['selected']})", *pct(best['validation_accuracy']), FINAL)]
 display(pd.DataFrame(table, columns=['approach', 'overall %', 'easy %', 'medium %', 'hard %', 'source']).set_index('approach'))
 display(Image(filename=str(RES / 'validation_comparison.png'), width=760))
 """),
-    ('md', '## 4. Final01 validation result by difficulty and template'),
+    ('md', '## 4. Final validation result by difficulty and template'),
     ('code', r"""
 lv = vmetrics['by_level']
 display(pd.DataFrame([{'level': k, 'correct': lv[k]['correct'], 'n': lv[k]['n'],

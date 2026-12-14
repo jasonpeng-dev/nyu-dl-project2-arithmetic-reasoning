@@ -3,7 +3,7 @@ base_model: Qwen/Qwen2.5-0.5B-Instruct
 library_name: peft
 ---
 
-# Final01 LoRA adapter (`grpo_step_50`)
+# Final LoRA adapter (`grpo_step_50`)
 
 This is the single adapter used for every reported number and for `submission/submission.csv`.
 

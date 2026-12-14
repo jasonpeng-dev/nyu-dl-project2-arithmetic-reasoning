@@ -108,6 +108,13 @@ class TestVerifyRelease(unittest.TestCase):
         for s in ('0.98888', '178/180', '0.99285', '417/420', '595/600', '99.17%'):
             self.assertIn(s, readme)
 
+    def test_public_docs_have_no_codenames_or_todo_markers(self):
+        self.assertEqual(V.public_prose_issues(), [])
+        # file names and commands in code spans keep their real names; prose does not use run codenames
+        self.assertEqual(V.prose('run `python final01.py check` here'), 'run  here')
+        self.assertTrue(V.CODENAME.search(V.prose('the Final01 run')))
+        self.assertTrue(V.TODO_MARK.search('TODO: fill in'))
+
     def test_submission_csv_shape(self):
         with open(ROOT / 'submission' / 'submission.csv', encoding='utf-8', newline='') as f:
             rows = list(csv.reader(f))

@@ -1,17 +1,17 @@
 # Experiment framework
 
 `experiment.py` wraps the official starter code with configs, run folders, progress output, and rule checks.
-**`baseline.py` and `reward.py` are not modified.** You can still run the original commands from `README.md`.
+**`baseline.py` and `reward.py` are not modified.** You can still run the original starter-kit commands, such as `python baseline.py train`.
 
 | File | Purpose |
 |---|---|
 | `experiment.py` | Command-line runner: `train`, `validate`, `submit`, `check`, `gpu`, `plot`, `summary`, `check-submission` |
 | `exp_utils.py` | Helpers that need no GPU: data guards, parameter cap, GPU diagnostics, logging, plots, metrics, submission checks |
-| `variants.py` | Registries for reward / prompt / sampling variants. Only `official` exists so far |
+| `variants.py` | Registries for reward / prompt / sampling variants: `official`, plus the training rewards and curriculum sampler of the later pipelines |
 | `configs/official_baseline.json` | The official baseline settings. Copy it for new experiments; do not edit it |
 | `configs/smoke.json` | 5-step pipeline check |
 | `tests/test_framework.py` | Tests that run on a CPU only (`python -m unittest discover -s tests`) |
-| `configs/exp01_group8.json` | Experiment 01: group size G = 4 → 8, same 300 training questions (default in the Colab notebook) |
+| `configs/exp01_group8.json` | Group-8 variation: group size G = 4 → 8, same 300 training questions |
 | `notebooks/Project2_Kaggle.ipynb`, `notebooks/Project2_Colab.ipynb` | One-click notebooks: build the bundle with `scripts/build_kaggle_bundle.py`, upload it, then Run All |
 
 ## Commands
@@ -84,8 +84,7 @@ experiments/<name>/
 ## Adding a variant
 
 Add a function to the right registry in `variants.py` and select it with `--reward NAME`, `--prompt NAME` or
-`--sampling NAME`. The contracts are documented in that file. Only `official` exists so far, and new variants
-should be added only after they are agreed for a controlled experiment.
+`--sampling NAME`. The contracts are documented in that file, and each run's `config.json` records the variants it used.
 
 ## Reproducibility notes
 
@@ -97,7 +96,7 @@ should be added only after they are agreed for a controlled experiment.
 * With the default batching, each optimizer step uses 8 completions = 2 prompts × G=4. The 150-step baseline sees
   300 prompts (1/6 of `train.csv`).
 
-## Max01 pipeline (`max01.py`, `configs/max01.json`; superseded by Final01 as the notebook default)
+## Earlier pipeline: answer-only SFT + GRPO (`max01.py`, `configs/max01.json`)
 
 | File | Purpose |
 |---|---|
@@ -132,15 +131,15 @@ plus `history.json`, `history_live.jsonl`, `stats.json`, `reward_curve.png`, `di
 `gold` is the train.csv label. This reward is used only during training.
 
 
-## Final01 pipeline (`final01.py`, `configs/final01.json`; default in the Kaggle and Colab notebooks)
+## Final pipeline: scratchpad SFT + GRPO (`final01.py`, `configs/final01.json`; run by the Kaggle and Colab notebooks)
 
-**Why Max01 was not enough.**
-- Max01's SFT target was only `FINAL: <answer>`, so the model wrote about 7 tokens and had no tokens left for computation.
+**Why the answer-only pipeline was not enough.**
+- Its SFT target was only `FINAL: <answer>`, so the model wrote about 7 tokens and had no tokens left for computation.
 - It scored 96-99% on one-step templates, but 42% on `a+b*c`, 14% on `(a-b)*c` and 6% on `a*b-c`.
 - The closeness reward paid for "nearly right" answers, even though the competition metric is exact match.
 - Training GRPO for longer did not help; the best checkpoint was step 250.
 
-**Final01 changes.**
+**What the final pipeline changes.**
 
 1. **Algorithmic scratchpad SFT** (`scratchpad.py`).
    - Each existing train row is rewritten deterministically into place-value steps. No new problems are created.
@@ -155,7 +154,7 @@ plus `history.json`, `history_live.jsonl`, `stats.json`, `reward_curve.png`, `di
    66 * 78 - 26   STEP1: 66 * 70 = 4200 + 420 = 4620 / STEP2: 66 * 8 = 480 + 48 = 528 /
                   STEP3: 4620 + 528 = 5148 / STEP4: 5148 - 26 = 5122 / FINAL: 5122
    ```
-   This deliberately differs from the first draft (`78 = 70 + 8`, then `66 * 8 = 528` in one step). In the draft, `a*b-c` still needed two direct 2-digit × 1-digit products, which is exactly the error type left in Max01. In the final format every product is a single-digit product, a*b / (a-b)*c / a*b±c share one primitive, and the trace is shorter.
+   This deliberately differs from an earlier version of the format (`78 = 70 + 8`, then `66 * 8 = 528` in one step). In that version, `a*b-c` still needed two direct 2-digit × 1-digit products, which is exactly the error type left in the answer-only pipeline. In the final format every product is a single-digit product, a*b / (a-b)*c / a*b±c share one primitive, and the trace is shorter.
 2. **Two LoRA architectures.**
    - A: q/v/o rank 9, alpha 18 (995,328 parameters).
    - B: q/v/o rank 5, alpha 10, plus k/gate/up/down rank 1, alpha 2, via PEFT `rank_pattern`/`alpha_pattern` (992,256 parameters).
@@ -200,10 +199,10 @@ python final01.py check | prepare | sft --candidate qvo | sft --candidate all_li
 - `report_summary.json`
 - `report_tables.csv`
 
-**Rule note for the report.** The scratchpad targets are derived from the train expressions and official answers with integer arithmetic at *training* time only. This is the same kind of label use as an RLVR reward. No new questions are generated, and nothing from validation or test is used. Inference never calls arithmetic, the reward, or an evaluator. Nothing in Final01 uses test data or test scores for any decision.
+**Rule compliance.** The scratchpad targets are derived from the train expressions and official answers with integer arithmetic at *training* time only. This is the same kind of label use as an RLVR reward. No new questions are generated, and nothing from validation or test is used. Inference never calls arithmetic, the reward, or an evaluator. Nothing in the final pipeline uses test data or test scores for any decision.
 
 
-## Final01 results (Kaggle run, one Tesla T4)
+## Final results (Kaggle run, one Tesla T4)
 
 The saved outputs of this run are in `results/`, the selected adapter is in `adapter/`, and the submission is in
 `submission/submission.csv`. `notebooks/results.ipynb` shows them on a CPU.

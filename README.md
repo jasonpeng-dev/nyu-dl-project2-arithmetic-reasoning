@@ -24,11 +24,11 @@ All numbers are validation accuracy on the 300 questions of `validation.csv`, ex
 | Frozen base model | 46.67% | 95% | 42% | 3% |
 | Official GRPO baseline | 47.00% | 96% | 43% | 2% |
 | Group-8 variation (G = 8) | 48.33% | 97% | 45% | 3% |
-| Max01 best (answer-only SFT + shaped GRPO) | 59.33% | 99% | 69% | 10% |
-| **Final01 SFT-only** (`qvo_epoch2`) | **99.00%** | 100% | 100% | 97% |
-| **Final01 final** (`grpo_step_50`) | **99.33% (298/300)** | **100%** | **100%** | **98%** |
+| Answer-only SFT + GRPO (best checkpoint) | 59.33% | 99% | 69% | 10% |
+| **Scratchpad SFT only** (`qvo_epoch2`) | **99.00%** | 100% | 100% | 97% |
+| **Final: scratchpad SFT + GRPO** (`grpo_step_50`) | **99.33% (298/300)** | **100%** | **100%** | **98%** |
 
-| Final01 summary | |
+| Final model | |
 |---|---|
 | Kaggle Public leaderboard accuracy | **0.98888** (178/180, 98.888%) |
 | Kaggle Private leaderboard accuracy | **0.99285** (417/420, 99.285%) |
@@ -55,9 +55,9 @@ By template (validation), the final adapter gets 100% on `a±b` (100/100), `a*b`
 
 | Result | Source | How it can be checked |
 |---|---|---|
-| Frozen base 46.67%, Official GRPO 47.00% | saved records from early in the project, stored as the reference results in `results/report_summary.json` (`reference_validation_accuracy`) | The Final01 artifact does not contain their per-question outputs. The official configuration is still in `configs/official_baseline.json`. |
-| Group-8 48.33%, Max01 59.33% | `results/report_summary.json` | checked against the saved artifacts of those earlier runs (not included here) |
-| Final01 SFT 99.00%, Final01 final 99.33% | the final Final01 artifact: `results/best_checkpoint.json`, `validation_metrics.json`, `checkpoint_validation.csv`, `sft_selection.csv`, `stats.json` | fully checkable from the files in this repository |
+| Frozen base 46.67%, Official GRPO 47.00% | saved records from early in the project, stored as the reference results in `results/report_summary.json` (`reference_validation_accuracy`) | The final run artifact does not contain their per-question outputs. The official configuration is still in `configs/official_baseline.json`. |
+| Group-8 48.33%, answer-only SFT + GRPO 59.33% | `results/report_summary.json` | checked against the saved artifacts of those earlier runs (not included here) |
+| Scratchpad SFT 99.00%, final 99.33% | the final run artifact: `results/best_checkpoint.json`, `validation_metrics.json`, `checkpoint_validation.csv`, `sft_selection.csv`, `stats.json` | fully checkable from the files in this repository |
 | Kaggle Public leaderboard accuracy 0.98888, Kaggle Private leaderboard accuracy 0.99285, final rank 34 | confirmed by the author on Kaggle after the competition (`results/kaggle_leaderboard.json`) | equivalent to 178/180 on the public part and 417/420 on the private part, 595/600 (99.17%) in total. Not computed by any code in this repository. |
 
 `notebooks/results.ipynb` shows all of these on a CPU.
@@ -97,7 +97,7 @@ By template (validation), the final adapter gets 100% on `a±b` (100/100), `a*b`
 
 ### What the model uses and does not use
 
-- Final01 trains only on the **1,800 provided training questions and their labels** (`train.csv`).
+- The final pipeline trains only on the **1,800 provided training questions and their labels** (`train.csv`).
 - **No extra training questions were generated.** The scratchpads are deterministic rewrites of the existing rows.
 - **Validation and test data are never used for training.** Validation is used only to select checkpoints.
 - There is **no calculator at inference time**: no `eval`, no solver, and no arithmetic in code.
@@ -177,8 +177,7 @@ match the run, because padding can change fp16 numerics slightly.
 - The exact inference code path (`inference.run_validation` / `inference.run_test`, called by
   `final01.py final`) ran successfully during the final Kaggle run. It produced `results/validation_metrics.json`
   and `submission/submission.csv`.
-- The standalone commands above were not re-run locally, because local GPU inference was not permitted for this
-  release.
+- The standalone commands above were not re-run separately for this release.
 - The adapter, the prompt and `inference_config.json` all come from that successful run's artifact.
 
 ## Output files
@@ -211,17 +210,18 @@ computed from them.
 ```
 ├── README.md  REPRODUCIBILITY.md  ACKNOWLEDGMENTS.md  REFERENCES.md  EXPERIMENTS.md  MANIFEST.json
 ├── requirements.txt  .gitignore  .gitattributes
-├── final01.py          Final01 pipeline: check, prepare, sft, sft-select, screen, grpo, select, final, report
+├── final01.py          final pipeline: check, prepare, sft, sft-select, screen, grpo, select, final, report
 ├── scratchpad.py       canonical scratchpad targets and the algorithmic_v1 reward (training only)
 ├── screening.py        8-sample screening and GRPO sampling plan (training only)
 ├── inference.py        the competition inference script (validation + submission)
 ├── prompts.py          fixed prompt templates
 ├── reward.py, baseline.py          official starter code (unchanged)
-├── experiment.py, exp_utils.py, variants.py, max01.py   experiment framework and the earlier Max01 pipeline
+├── experiment.py, exp_utils.py, variants.py, max01.py   experiment framework and the earlier answer-only SFT + GRPO pipeline
 ├── configs/            official_baseline, exp01_group8, max01, final01, smoke
 ├── tests/              CPU unit tests
 ├── notebooks/          Project2_Kaggle.ipynb, Project2_Colab.ipynb, results.ipynb (CPU, saved outputs)
 ├── adapter/            the final LoRA adapter
+├── report/             the final report (PDF, DOCX) and its README
 ├── results/            run outputs and figures
 ├── submission/         submission.csv
 ├── scripts/            build_kaggle_bundle.py, verify_release.py, make_figures.py, build_results_notebook.py

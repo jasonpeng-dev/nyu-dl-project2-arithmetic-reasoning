@@ -331,6 +331,26 @@ def check_text_hygiene(files):
     check('no e-mail addresses', not email_hits, str(email_hits[:10]))
 
 
+PUBLIC_DOCS = ['README.md', 'REPRODUCIBILITY.md', 'ACKNOWLEDGMENTS.md', 'REFERENCES.md', 'EXPERIMENTS.md',
+               'report/README.md', 'data/README.md', 'adapter/README.md']
+CODENAME = re.compile(r'\b(Max01|Final01|Exp01)\b')
+TODO_MARK = re.compile(r'\b(TODO|TBD|FIXME)\b|placeholder|coming soon|to be added', re.I)
+
+
+def prose(text):
+    """Markdown text without fenced code blocks and inline code (file names and commands keep their real names)."""
+    return re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', text, flags=re.S))
+
+
+def public_prose_issues():
+    out = []
+    for f in PUBLIC_DOCS:
+        for i, line in enumerate(prose((ROOT / f).read_text(encoding='utf-8')).splitlines(), 1):
+            if CODENAME.search(line) or TODO_MARK.search(line):
+                out.append(f'{f}: {line.strip()[:80]}')
+    return out
+
+
 def check_docs():
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     need = ['298/300', '99.33', '995,328', '0.98888', '178/180', '0.99285', '417/420', '595/600', '99.17',
@@ -356,6 +376,9 @@ def check_docs():
     loose = [f for f, t in docs.items() if re.search(r'test(-set)? accuracy[^.\n]{0,30}98\.88', t, re.I)]
     check('the public score is never called plain "test accuracy"', not loose, str(loose))
     lb = load_json('results/kaggle_leaderboard.json')
+    issues = public_prose_issues()
+    check('public docs: no internal run codenames (Max01/Final01/Exp01) in prose, no to-do markers', not issues,
+          str(issues[:10]))
     pub, prv = lb['public'], lb['private']
     check('leaderboard file: Public 0.98888 (178/180), Private 0.99285 (417/420), 595/600, rank 34',
           pub['score'] == 0.98888 and pub['correct'] == 178 and pub['questions'] == 180
